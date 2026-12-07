@@ -63,7 +63,7 @@ async def test_motion_sensor(
     await hass.async_block_till_done()
     assert config_entry.state is ConfigEntryState.LOADED
 
-    entity_id = f"{Platform.BINARY_SENSOR}.{TEST_NVR_NAME}_lens_0_motion"
+    entity_id = f"{Platform.BINARY_SENSOR}.{TEST_CAM_NAME}_lens_0_motion"
     assert hass.states.get(entity_id).state == STATE_ON
 
     reolink_host.motion_detected.return_value = False
@@ -195,7 +195,7 @@ async def test_dual_lens_sub_devices_nvr(
     )
     assert parent_device is not None
     lens_device = device_registry.async_get_child_device_by_identifier(
-        (DOMAIN, f"{TEST_UID}_lens0"), config_entry.entry_id
+        (DOMAIN, f"{parent_dev_id}_lens0"), config_entry.entry_id
     )
     assert lens_device is not None
     assert lens_device.parent_device_id == parent_device.id
@@ -225,7 +225,7 @@ async def test_dual_lens_sub_devices_nvr_multi_channel(
     )
     assert parent_device is not None
     lens_device = device_registry.async_get_child_device_by_identifier(
-        (DOMAIN, f"{TEST_UID}_lens1"), config_entry.entry_id
+        (DOMAIN, f"{TEST_UID}_ch1_lens1"), config_entry.entry_id
     )
     assert lens_device is not None
     assert lens_device.parent_device_id == parent_device.id

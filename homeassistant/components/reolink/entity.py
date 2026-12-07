@@ -232,14 +232,15 @@ class ReolinkChannelCoordinatorEntity(ReolinkHostCoordinatorEntity):
                 configuration_url=conf_url,
             )
 
-        if (
-            self.entity_description.lens_entity
-            and self._host.api.model in DUAL_LENS_DUAL_MOTION_MODELS
+        if self.entity_description.lens_entity and (
+            sub_channel is not None
+            or self._host.api.model in DUAL_LENS_DUAL_MOTION_MODELS
         ):
-            # Dual lens cameras with separate sensors per lens
-            # use a child device per lens
+            # Cameras with sub channels and dual lens cameras with
+            # separate sensors per lens use a child device per lens
+            lens = sub_channel if sub_channel is not None else channel
             parent_dev_id = self._dev_id
-            self._dev_id = f"{self._host.unique_id}_lens{channel}"
+            self._dev_id = f"{parent_dev_id}_lens{lens}"
             self._attr_device_info = ChildDeviceInfo(
                 identifiers={(DOMAIN, self._dev_id)},
                 parent_device_id=dr.async_get_device_id_by_identifier(
@@ -248,7 +249,7 @@ class ReolinkChannelCoordinatorEntity(ReolinkHostCoordinatorEntity):
                     config_entry_id=self.coordinator.config_entry.entry_id,
                 ),
                 translation_key="lens",
-                translation_placeholders={"lens": str(channel)},
+                translation_placeholders={"lens": str(lens)},
             )
 
     @property
