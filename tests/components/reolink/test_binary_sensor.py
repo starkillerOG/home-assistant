@@ -185,6 +185,7 @@ async def test_dual_lens_sub_devices_nvr(
     """Test lens child devices are children of the camera device of a NVR host."""
     reolink_host.model = TEST_DUO_MODEL
     reolink_host.supported.side_effect = supported
+    reolink_host.baichuan.lens_type.return_value = "wide"
 
     with patch("homeassistant.components.reolink.PLATFORMS", [Platform.BINARY_SENSOR]):
         assert await hass.config_entries.async_setup(config_entry.entry_id)
@@ -199,6 +200,7 @@ async def test_dual_lens_sub_devices_nvr(
     )
     assert lens_device is not None
     assert lens_device.parent_device_id == parent_device.id
+    assert lens_device.name == "Wide lens"
 
 
 async def test_dual_lens_sub_devices_nvr_multi_channel(

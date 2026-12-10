@@ -46,6 +46,12 @@
   "device": {
     "lens": {
       "name": "Lens {lens}"
+    },
+    "telephoto": {
+      "name": "Telephoto lens"
+    },
+    "wide": {
+      "name": "Wide lens"
     }
   },
   "entity": {

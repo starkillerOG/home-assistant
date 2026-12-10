@@ -239,6 +239,9 @@ class ReolinkChannelCoordinatorEntity(ReolinkHostCoordinatorEntity):
             # Cameras with sub channels and dual lens cameras with
             # separate sensors per lens use a child device per lens
             lens = sub_channel if sub_channel is not None else channel
+            translation_key = "lens"
+            if lens_type := self._host.api.baichuan.lens_type(channel, sub_channel):
+                translation_key = lens_type
             parent_dev_id = self._dev_id
             self._dev_id = f"{parent_dev_id}_lens{lens}"
             self._attr_device_info = ChildDeviceInfo(
@@ -248,7 +251,7 @@ class ReolinkChannelCoordinatorEntity(ReolinkHostCoordinatorEntity):
                     (DOMAIN, parent_dev_id),
                     config_entry_id=self.coordinator.config_entry.entry_id,
                 ),
-                translation_key="lens",
+                translation_key=translation_key,
                 translation_placeholders={"lens": str(lens)},
             )
 
