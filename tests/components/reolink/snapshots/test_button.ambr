@@ -464,7 +464,7 @@
     'config_subentry_id': None,
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
-    'disabled_by': None,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': None,
     'entity_id': 'button.test_reolink_cam_ptz_continuous_rotation',
@@ -514,7 +514,7 @@
     'config_subentry_id': None,
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
-    'disabled_by': None,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': None,
     'entity_id': 'button.test_reolink_cam_ptz_left_down',
@@ -564,7 +564,7 @@
     'config_subentry_id': None,
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
-    'disabled_by': None,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': None,
     'entity_id': 'button.test_reolink_cam_ptz_left_up',
@@ -614,7 +614,7 @@
     'config_subentry_id': None,
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
-    'disabled_by': None,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': None,
     'entity_id': 'button.test_reolink_cam_ptz_right_down',
@@ -664,7 +664,7 @@
     'config_subentry_id': None,
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
-    'disabled_by': None,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': None,
     'entity_id': 'button.test_reolink_cam_ptz_right_up',
@@ -703,7 +703,57 @@
     'state': 'unknown',
   })
 # ---
-# name: test_all_entities[button.test_reolink_cam_ptz_zoom_in-entry]
+# name: test_all_entities[button.test_reolink_cam_ptz_stop-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
+    'domain': 'button',
+    'entity_category': None,
+    'entity_id': 'button.test_reolink_cam_ptz_stop',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'PTZ stop',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'PTZ stop',
+    'platform': 'reolink',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'ptz_stop',
+    'unique_id': 'ABC1234567D89EFG_DEF7654321D89GHT_sub01_ptz_stop',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_all_entities[button.test_reolink_cam_ptz_stop-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'test_reolink_cam PTZ stop',
+    }),
+    'context': <ANY>,
+    'entity_id': 'button.test_reolink_cam_ptz_stop',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
+# name: test_all_entities[button.test_reolink_cam_ptz_up-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -715,6 +765,57 @@
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
     'disabled_by': None,
+    'domain': 'button',
+    'entity_category': None,
+    'entity_id': 'button.test_reolink_cam_ptz_up',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'PTZ up',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'PTZ up',
+    'platform': 'reolink',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': <CameraEntityFeature: 2>,
+    'translation_key': 'ptz_up',
+    'unique_id': 'ABC1234567D89EFG_DEF7654321D89GHT_sub01_ptz_up',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_all_entities[button.test_reolink_cam_ptz_up-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'test_reolink_cam PTZ up',
+      <EntityStateAttribute.SUPPORTED_FEATURES: 'supported_features'>: <CameraEntityFeature: 2>,
+    }),
+    'context': <ANY>,
+    'entity_id': 'button.test_reolink_cam_ptz_up',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'unknown',
+  })
+# ---
+# name: test_all_entities[button.test_reolink_cam_ptz_zoom_in-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': None,
     'entity_id': 'button.test_reolink_cam_ptz_zoom_in',
@@ -764,7 +865,7 @@
     'config_subentry_id': None,
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
-    'disabled_by': None,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': None,
     'entity_id': 'button.test_reolink_cam_ptz_zoom_out',
@@ -814,7 +915,7 @@
     'config_subentry_id': None,
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG_DEF7654321D89GHT')]>,
-    'disabled_by': None,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': <EntityCategory.CONFIG: 'config'>,
     'entity_id': 'button.test_reolink_cam_restart',
@@ -865,7 +966,7 @@
     'config_subentry_id': None,
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG')]>,
-    'disabled_by': None,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': <EntityCategory.CONFIG: 'config'>,
     'entity_id': 'button.test_reolink_name_restart',
@@ -916,7 +1017,7 @@
     'config_subentry_id': None,
     'device_class': None,
     'device_id': <DeviceEntry identifiers=[('reolink', 'ABC1234567D89EFG')]>,
-    'disabled_by': None,
+    'disabled_by': <RegistryEntryDisabler.INTEGRATION: 'integration'>,
     'domain': 'button',
     'entity_category': <EntityCategory.CONFIG: 'config'>,
     'entity_id': 'button.test_reolink_name_synchronize_time',
