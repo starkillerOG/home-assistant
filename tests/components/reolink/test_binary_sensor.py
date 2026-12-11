@@ -56,7 +56,7 @@ async def test_motion_sensor(
     reolink_host: MagicMock,
 ) -> None:
     """Test binary sensor entity with motion sensor."""
-    reolink_host.model = TEST_DUO_MODEL
+    reolink_host.is_dual_lens = True
     reolink_host.motion_detected.return_value = True
     with patch("homeassistant.components.reolink.PLATFORMS", [Platform.BINARY_SENSOR]):
         assert await hass.config_entries.async_setup(config_entry.entry_id)
@@ -183,7 +183,7 @@ async def test_dual_lens_sub_devices_nvr(
     parent_dev_id: str,
 ) -> None:
     """Test lens child devices are children of the camera device of a NVR host."""
-    reolink_host.model = TEST_DUO_MODEL
+    reolink_host.is_dual_lens = True
     reolink_host.supported.side_effect = supported
     reolink_host.baichuan.lens_type.return_value = "wide"
 
@@ -210,7 +210,7 @@ async def test_dual_lens_sub_devices_nvr_multi_channel(
     device_registry: dr.DeviceRegistry,
 ) -> None:
     """Test a lens child device on channel >= 1 is a child of its camera on a NVR host."""
-    reolink_host.model = TEST_DUO_MODEL
+    reolink_host.is_dual_lens = True
     reolink_host.channels = [0, 1]
     reolink_host.stream_channels = [0, 1]
     # channel 1 camera device uses the "_ch{channel}" id (no UID support)

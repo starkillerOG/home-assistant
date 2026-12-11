@@ -24,7 +24,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.setup import async_setup_component
 
 from . import setup_integration
-from .conftest import TEST_CAM_NAME, TEST_DUO_MODEL
+from .conftest import TEST_CAM_NAME
 
 from tests.components.camera.common import SomeTestProvider
 
@@ -137,7 +137,7 @@ async def test_camera_no_stream_source(
     reolink_host: MagicMock,
 ) -> None:
     """Test camera entity with no stream source."""
-    reolink_host.model = TEST_DUO_MODEL
+    reolink_host.is_dual_lens = True
     reolink_host.get_stream_source.return_value = None
 
     with patch("homeassistant.components.reolink.PLATFORMS", [Platform.CAMERA]):
