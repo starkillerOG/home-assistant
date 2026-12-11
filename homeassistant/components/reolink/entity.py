@@ -4,7 +4,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import override
 
-from reolink_aio.api import DUAL_LENS_DUAL_MOTION_MODELS, Chime, Host
+from reolink_aio.api import Chime, Host
 
 from homeassistant.core import callback
 from homeassistant.helpers import device_registry as dr
@@ -233,8 +233,7 @@ class ReolinkChannelCoordinatorEntity(ReolinkHostCoordinatorEntity):
             )
 
         if self.entity_description.lens_entity and (
-            sub_channel is not None
-            or self._host.api.model in DUAL_LENS_DUAL_MOTION_MODELS
+            sub_channel is not None or self._host.api.is_dual_lens
         ):
             # Cameras with sub channels and dual lens cameras with
             # separate sensors per lens use a child device per lens
