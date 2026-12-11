@@ -425,13 +425,6 @@ class ReolinkSwitchEntity(ReolinkChannelCoordinatorEntity, SwitchEntity):
         """Initialize Reolink switch entity."""
         self.entity_description = entity_description
         super().__init__(reolink_data, channel, sub_channel)
-        if self.entity_description.lens_entity and (
-            self._host.api.is_dual_lens or sub_channel is not None
-        ):
-            self._attr_translation_key = f"{entity_description.translation_key}_lens"
-            self._attr_translation_placeholders = {
-                "channel": str(channel if sub_channel is None else sub_channel),
-            }
 
     @property
     @override

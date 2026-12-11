@@ -178,11 +178,6 @@ class ReolinkCamera(ReolinkChannelCoordinatorEntity, Camera):
                 entity_description.enabled_default(self._host.api, self._channel)
             )
 
-        if self._host.api.is_dual_lens:
-            self._attr_translation_key = (
-                f"{entity_description.translation_key}_lens_{self._channel}"
-            )
-
     @override
     async def stream_source(self) -> str | None:
         """Return the source of the stream."""
