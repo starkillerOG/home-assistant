@@ -251,6 +251,7 @@ NUMBER_ENTITIES = (
         key="guard_return_time",
         cmd_key="GetPtzGuard",
         translation_key="guard_return_time",
+        lens_entity=True,
         entity_category=EntityCategory.CONFIG,
         device_class=NumberDeviceClass.DURATION,
         native_step=1,
