@@ -776,6 +776,7 @@ async def test_migrate_entity_id_zoom(
         (Platform.BINARY_SENSOR, "motion", "motion_detection", 1),
         (Platform.BINARY_SENSOR, "crossline_person_1", "ai_crossline", 0),
         (Platform.NUMBER, "crossline_sensitivity_1", "ai_crossline", 0),
+        (Platform.SELECT, "main_bit_rate", "bit_rate", 0),
     ],
 )
 async def test_migrate_entity_id_sub_channel(
@@ -800,7 +801,7 @@ async def test_migrate_entity_id_sub_channel(
             return is_nvr
         if any_sub:
             return True
-        if capability == migrated_capability:
+        if capability in (migrated_capability, "main"):
             return sub_channel == sub_ch
         return sub_channel is None
 

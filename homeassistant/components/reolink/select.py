@@ -256,71 +256,84 @@ SELECT_ENTITIES = (
         cmd_key="GetEnc",
         cmd_id=56,
         translation_key="main_frame_rate",
+        lens_entity=True,
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
         unit_of_measurement=UnitOfFrequency.HERTZ,
         get_options=lambda api, ch, sub: [
-            str(v) for v in api.frame_rate_list(ch, "main")
+            str(v) for v in api.frame_rate_list(ch, "main", sub)
         ],
         supported=lambda api, ch, sub: (
             api.supported(ch, "frame_rate", sub) and api.supported(ch, "main", sub)
         ),
-        value=lambda api, ch, sub: str(api.frame_rate(ch, "main")),
-        method=lambda api, ch, sub, value: api.set_frame_rate(ch, int(value), "main"),
+        value=lambda api, ch, sub: str(api.frame_rate(ch, "main", sub)),
+        method=lambda api, ch, sub, value: api.set_frame_rate(
+            ch, int(value), "main", sub
+        ),
     ),
     ReolinkSelectEntityDescription(
         key="sub_frame_rate",
         cmd_key="GetEnc",
         cmd_id=56,
         translation_key="sub_frame_rate",
+        lens_entity=True,
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
         unit_of_measurement=UnitOfFrequency.HERTZ,
         get_options=lambda api, ch, sub: [
-            str(v) for v in api.frame_rate_list(ch, "sub")
+            str(v) for v in api.frame_rate_list(ch, "sub", sub)
         ],
         supported=lambda api, ch, sub: (
             api.supported(ch, "frame_rate", sub) and api.supported(ch, "sub", sub)
         ),
-        value=lambda api, ch, sub: str(api.frame_rate(ch, "sub")),
-        method=lambda api, ch, sub, value: api.set_frame_rate(ch, int(value), "sub"),
+        value=lambda api, ch, sub: str(api.frame_rate(ch, "sub", sub)),
+        method=lambda api, ch, sub, value: api.set_frame_rate(
+            ch, int(value), "sub", sub
+        ),
     ),
     ReolinkSelectEntityDescription(
         key="main_bit_rate",
         cmd_key="GetEnc",
         cmd_id=56,
+        lens_entity=True,
         translation_key="main_bit_rate",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
         unit_of_measurement=UnitOfDataRate.KILOBITS_PER_SECOND,
         get_options=lambda api, ch, sub: [
-            str(v) for v in api.bit_rate_list(ch, "main")
+            str(v) for v in api.bit_rate_list(ch, "main", sub)
         ],
         supported=lambda api, ch, sub: (
             api.supported(ch, "bit_rate", sub) and api.supported(ch, "main", sub)
         ),
-        value=lambda api, ch, sub: str(api.bit_rate(ch, "main")),
-        method=lambda api, ch, sub, value: api.set_bit_rate(ch, int(value), "main"),
+        value=lambda api, ch, sub: str(api.bit_rate(ch, "main", sub)),
+        method=lambda api, ch, sub, value: api.set_bit_rate(
+            ch, int(value), "main", sub
+        ),
     ),
     ReolinkSelectEntityDescription(
         key="sub_bit_rate",
         cmd_key="GetEnc",
         cmd_id=56,
+        lens_entity=True,
         translation_key="sub_bit_rate",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
         unit_of_measurement=UnitOfDataRate.KILOBITS_PER_SECOND,
-        get_options=lambda api, ch, sub: [str(v) for v in api.bit_rate_list(ch, "sub")],
+        get_options=lambda api, ch, sub: [
+            str(v) for v in api.bit_rate_list(ch, "sub", sub)
+        ],
         supported=lambda api, ch, sub: (
             api.supported(ch, "bit_rate", sub) and api.supported(ch, "sub", sub)
         ),
-        value=lambda api, ch, sub: str(api.bit_rate(ch, "sub")),
-        method=lambda api, ch, sub, value: api.set_bit_rate(ch, int(value), "sub"),
+        value=lambda api, ch, sub: str(api.bit_rate(ch, "sub", sub)),
+        method=lambda api, ch, sub, value: api.set_bit_rate(ch, int(value), "sub", sub),
     ),
     ReolinkSelectEntityDescription(
         key="main_encoding",
         cmd_key="GetEnc",
         cmd_id=56,
+        lens_entity=True,
         translation_key="main_encoding",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
@@ -328,13 +341,14 @@ SELECT_ENTITIES = (
         supported=lambda api, ch, sub: (
             api.supported(ch, "encoding", sub) and api.supported(ch, "main", sub)
         ),
-        value=lambda api, ch, sub: api.encoding(ch, "main"),
-        method=lambda api, ch, sub, value: api.set_encoding(ch, value, "main"),
+        value=lambda api, ch, sub: api.encoding(ch, "main", sub),
+        method=lambda api, ch, sub, value: api.set_encoding(ch, value, "main", sub),
     ),
     ReolinkSelectEntityDescription(
         key="sub_encoding",
         cmd_key="GetEnc",
         cmd_id=56,
+        lens_entity=True,
         translation_key="sub_encoding",
         entity_category=EntityCategory.CONFIG,
         entity_registry_enabled_default=False,
@@ -342,8 +356,8 @@ SELECT_ENTITIES = (
         supported=lambda api, ch, sub: (
             api.supported(ch, "encoding", sub) and api.supported(ch, "sub", sub)
         ),
-        value=lambda api, ch, sub: api.encoding(ch, "sub"),
-        method=lambda api, ch, sub, value: api.set_encoding(ch, value, "sub"),
+        value=lambda api, ch, sub: api.encoding(ch, "sub", sub),
+        method=lambda api, ch, sub, value: api.set_encoding(ch, value, "sub", sub),
     ),
     ReolinkSelectEntityDescription(
         key="pre_record_fps",

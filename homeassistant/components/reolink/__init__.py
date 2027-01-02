@@ -99,6 +99,16 @@ SMART_AI_SUB_CHANNEL_MIGRATION = {
     "taken_item": "ai_taken_item",
 }
 
+# Encoding select keys with the corresponding capability
+ENC_SUB_CHANNEL_MIGRATION = {
+    "main_frame_rate": "frame_rate",
+    "sub_frame_rate": "frame_rate",
+    "main_bit_rate": "bit_rate",
+    "sub_bit_rate": "bit_rate",
+    "main_encoding": "encoding",
+    "sub_encoding": "encoding",
+}
+
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up Reolink shared code."""
@@ -486,10 +496,11 @@ async def async_remove_config_entry_device(
 def _migrate_sub_channel_entity(
     entity_reg: er.EntityRegistry, entity: er.RegistryEntry, host: ReolinkHost
 ) -> er.RegistryEntry:
-    """Migrate motion, AI and smart AI entities to a sub channel if needed.
+    """Migrate motion, AI, smart AI and encoding entities to a sub channel if needed.
 
     These moved from the channel as a whole to a sub channel of the camera:
-    motion and AI entities to sub channel 1, smart AI entities to sub channel 0.
+    motion and AI entities to sub channel 1, smart AI and encoding entities
+    to sub channel 0.
     Can be removed in HA 2027.7
     """
     id_parts = entity.unique_id.split("_", 2)
@@ -513,6 +524,9 @@ def _migrate_sub_channel_entity(
             ),
             None,
         )
+    if capability is None and entity.domain == Platform.SELECT:
+        sub_ch = 0
+        capability = ENC_SUB_CHANNEL_MIGRATION.get(id_parts[2])
     if capability is None:
         return entity
 
